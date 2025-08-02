@@ -1,0 +1,159 @@
+/* Style général */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f1f1;
+}
+
+/* Header */
+header {
+  background: #ffffff;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+header h1 {
+  margin: 0;
+  color: #333;
+}
+
+.search-bar {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.search-bar input {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 25px 0 0 25px;
+  font-size: 14px;
+  outline: none;
+}
+
+.search-bar button {
+  padding: 12px;
+  background: #ff6f61;
+  color: white;
+  border: none;
+  border-radius: 0 25px 25px 0;
+  cursor: pointer;
+}
+
+/* Sections */
+main {
+  padding: 20px;
+  padding-bottom: 80px; /* espace pour menu bas */
+}
+
+.section {
+  display: none;
+}
+
+.section.active {
+  display: block;
+}
+
+/* Produits */
+.products {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.product-card {
+  background: #fff;
+  width: 250px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.product-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.product-card .info {
+  padding: 10px;
+}
+
+/* CRUD */
+.crud input {
+  width: 70%;
+  padding: 8px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+}
+
+.crud button {
+  padding: 8px 12px;
+  background: #ff6f61;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+.crud ul {
+  list-style: none;
+  padding: 0;
+}
+
+.crud li {
+  background: #fff;
+  padding: 8px;
+  margin-bottom: 5px;
+  border-radius: 5px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.delete-btn {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  padding: 4px 8px;
+  border-radius: 3px;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+/* Menu bas */
+.bottom-menu {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: #fff;
+  display: flex;
+  justify-content: space-around;
+  border-top: 1px solid #ccc;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+}
+
+.bottom-menu button {
+  flex: 1;
+  padding: 8px 0;
+  background: none;
+  border: none;
+  color: #333;
+  font-size: 12px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.bottom-menu i {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 2px;
+}

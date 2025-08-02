@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="fr">
+<head>
+  <title>Shopease</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Icônes -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- EN-TÊTE -->
+  <header>
+    <h1>Shopease</h1>
+    <div class="search-bar">
+      <input type="text" placeholder="Rechercher un produit...">
+      <button type="button"><i class="fas fa-search"></i></button>
+    </div>
+  </header>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main>
+    <!-- Accueil avec produits -->
+    <section id="home" class="section active">
+      <h2>Nos Articles</h2>
+      <div class="products">
+        <div class="product-card">
+          <img src="https://source.unsplash.com/400x300/?headphones" alt="Casque">
+          <div class="info">
+            <h3>Casque Gaming</h3>
+            <p>Marque: HyperX</p>
+            <p>Prix: 120€</p>
+            <p>Fournisseur: TechWorld</p>
+          </div>
+        </div>
+        <div class="product-card">
+          <img src="https://source.unsplash.com/400x300/?smartphone" alt="Smartphone">
+          <div class="info">
+            <h3>Smartphone Galaxy</h3>
+            <p>Marque: Samsung</p>
+            <p>Prix: 699€</p>
+            <p>Fournisseur: MobileStore</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CRUD Articles -->
+    <section id="articles" class="section">
+      <h2>CRUD Articles</h2>
+      <div class="crud">
+        <input type="text" id="articleInput" placeholder="Nom de l'article">
+        <button onclick="addArticle()">Ajouter</button>
+        <ul id="articleList"></ul>
+      </div>
+    </section>
+
+    <!-- CRUD Factures -->
+    <section id="factures" class="section">
+      <h2>CRUD Factures</h2>
+      <div class="crud">
+        <input type="text" id="factureInput" placeholder="Nom de la facture">
+        <button onclick="addFacture()">Ajouter</button>
+        <ul id="factureList"></ul>
+      </div>
+    </section>
+
+    <!-- CRUD Fournisseurs -->
+    <section id="fournisseurs" class="section">
+      <h2>CRUD Fournisseurs</h2>
+      <div class="crud">
+        <input type="text" id="fournisseurInput" placeholder="Nom du fournisseur">
+        <button onclick="addFournisseur()">Ajouter</button>
+        <ul id="fournisseurList"></ul>
+      </div>
+    </section>
+
+    <!-- Compte -->
+    <section id="account" class="section">
+      <h2>Mon Compte</h2>
+      <button><i class="fas fa-user-edit"></i> Modifier compte</button>
+      <button><i class="fas fa-paint-brush"></i> Personnaliser compte</button>
+      <button><i class="fas fa-sign-out-alt"></i> Se déconnecter</button>
+    </section>
+  </main>
+
+  <!-- MENU BAS COMPACT -->
+  <nav class="bottom-menu">
+    <button onclick="showSection('home')"><i class="fas fa-home"></i>Accueil</button>
+    <button onclick="showSection('articles')"><i class="fas fa-box"></i>Articles</button>
+    <button onclick="showSection('factures')"><i class="fas fa-file-invoice"></i>Factures</button>
+    <button onclick="showSection('fournisseurs')"><i class="fas fa-truck"></i>Fournisseurs</button>
+    <button onclick="showSection('account')"><i class="fas fa-user"></i>Compte</button>
+  </nav>
+
+  <!-- SCRIPT -->
+  <script>
+    function showSection(id) {
+      document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    // CRUD ARTICLES
+    let articles = [];
+    function addArticle() {
+      const input = document.getElementById('articleInput');
+      const value = input.value.trim();
+      if (value) {
+        articles.push(value);
+        renderList('articleList', articles);
+        input.value = '';
+      }
+    }
+
+    // CRUD FACTURES
+    let factures = [];
+    function addFacture() {
+      const input = document.getElementById('factureInput');
+      const value = input.value.trim();
+      if (value) {
+        factures.push(value);
+        renderList('factureList', factures);
+        input.value = '';
+      }
+    }
+
+    // CRUD FOURNISSEURS
+    let fournisseurs = [];
+    function addFournisseur() {
+      const input = document.getElementById('fournisseurInput');
+      const value = input.value.trim();
+      if (value) {
+        fournisseurs.push(value);
+        renderList('fournisseurList', fournisseurs);
+        input.value = '';
+      }
+    }
+
+    // AFFICHAGE LISTE
+    function renderList(containerId, list) {
+      const ul = document.getElementById(containerId);
+      ul.innerHTML = '';
+      list.forEach((item, index) => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        const delBtn = document.createElement('button');
+        delBtn.textContent = 'Supprimer';
+        delBtn.className = 'delete-btn';
+        delBtn.onclick = () => {
+          list.splice(index, 1);
+          renderList(containerId, list);
+        };
+        li.appendChild(delBtn);
+        ul.appendChild(li);
+      });
+    }
+  </script>
+
+</body>
+</html>
+
+</body>
+</html>
